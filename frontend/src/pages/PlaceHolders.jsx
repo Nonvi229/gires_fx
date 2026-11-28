@@ -22,3 +22,4 @@ export const AlgorithmDetail = () => {
 }
 export const Trades = () => <Soon title="Trades" text="Historique complet, filtres et export." />
 export const Stats = () => <Soon title="Statistiques" text="Gains, pertes, investissement et actifs tradés depuis le début." />
+export const Notifications = () => <Soon title="Notifications" text="Liste de tous les évènements." />

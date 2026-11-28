@@ -12,7 +12,7 @@ import Settings from './pages/Settings'
 import Funds from './pages/Funds'
 
 import {
-  Assets, AssetDetail, Algorithms, AlgorithmDetail, Trades, Stats,
+  Assets, AssetDetail, Algorithms, AlgorithmDetail, Trades, Stats, Notifications
 } from './pages/PlaceHolders'
 
 function Private({ children }) {
@@ -48,6 +48,7 @@ export default function App() {
         <Route path="stats" element={<Stats />} />
         <Route path="funds" element={<Funds />} />
         <Route path="settings" element={<Settings />} />
+        <Route path="notifications" element={<Notifications />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

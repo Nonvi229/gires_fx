@@ -15,11 +15,11 @@ class Settings(BaseSettings):
 
     database_url: str
     frontend_origin: str = "http://localhost:5173"
-    smtp_host: str
-    smtp_port: int
-    smtp_user: str
-    smtp_password: str
-    smtp_from: str
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = "no-reply@gires-fx.local"
     jwt_algorithm: str = "HS256"
     secret_key: str = Field(min_length=32)
     code_max_attempts: int = Field(default=3, ge=1)
