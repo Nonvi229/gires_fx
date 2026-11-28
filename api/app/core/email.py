@@ -7,8 +7,8 @@ from app.core.config import settings
 logger = logging.getLogger(__name__)
 
 
-def send_email(to: str, subject: str, body: str) -> None:
-    """Envoie un email via SMTP.
+def send_email(to: str, subject: str, body: str, html: str | None = None) -> None:
+    """Envoie un email via SMTP (texte, avec une alternative HTML optionnelle).
 
     Sans SMTP configuré (développement), le message est affiché dans le terminal
     de l'API. À ne jamais laisser ainsi en production : le code y serait lisible.
@@ -22,6 +22,8 @@ def send_email(to: str, subject: str, body: str) -> None:
     msg["To"] = to
     msg["Subject"] = subject
     msg.set_content(body)
+    if html:
+        msg.add_alternative(html, subtype="html")
 
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as smtp:
         smtp.starttls()

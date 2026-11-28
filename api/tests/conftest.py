@@ -64,7 +64,7 @@ def client(_schema):
 @pytest.fixture
 def mailbox(monkeypatch):
     """Intercepte les emails : on lit les codes ici au lieu du terminal."""
-    box = SimpleNamespace(verification=[], already=[], reset=[])
+    box = SimpleNamespace(verification=[], already=[], reset=[], welcome=[])
     monkeypatch.setattr(
         "app.services.auth_service.send_verification_email",
         lambda email, code: box.verification.append((email, code)),
@@ -72,6 +72,10 @@ def mailbox(monkeypatch):
     monkeypatch.setattr(
         "app.services.auth_service.send_already_registered_email",
         lambda email: box.already.append(email),
+    )
+    monkeypatch.setattr(
+        "app.services.auth_service.send_welcome_email",
+        lambda email, name: box.welcome.append((email, name)),
     )
     monkeypatch.setattr(
         "app.routers.password_reset.send_email",

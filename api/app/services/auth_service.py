@@ -17,7 +17,7 @@ from app.core.security import (
 from app.models.verification_code import CodePurpose
 from app.repositories.trader_repository import TraderRepository
 from app.repositories.verification_code_repository import VerificationCodeRepository
-from app.services.email_service import send_already_registered_email, send_verification_email
+from app.services.email_service import send_already_registered_email, send_verification_email, send_welcome_email
 from app.models.trader import Trader
 from app.schemas.auth import ChangePasswordIn, LoginIn, RegisterIn, UpdateProfileIn, VerifyEmailIn
 
@@ -99,6 +99,8 @@ def verify_email(db: Session, data: VerifyEmailIn) -> None:
 
     trader.is_verified = True
     db.commit()
+    # Après le commit : le compte est activé même si l'envoi échoue (send_welcome_email ne lève jamais)
+    send_welcome_email(trader.email, trader.name)
 
 
 def resend_code(db: Session, email: str) -> None:

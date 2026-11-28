@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from app.core import email as email_module
-from app.services.email_service import send_already_registered_email, send_verification_email
+from app.services.email_service import send_already_registered_email, send_verification_email, send_welcome_email
 
 
 @pytest.fixture
@@ -71,3 +71,22 @@ def test_verification_email_shows_recipient_and_code(capsys):
 def test_already_registered_email_shows_recipient(capsys):
     send_already_registered_email("a@b.c")
     assert "a@b.c" in capsys.readouterr().out
+
+def test_welcome_email_is_sent_in_text_and_html(monkeypatch, smtp_cls):
+    configure(monkeypatch)
+    send_welcome_email("a@b.c", "Awa <b>")
+
+    smtp = smtp_cls.return_value.__enter__.return_value
+    msg = smtp.send_message.call_args.args[0]
+    assert msg["To"] == "a@b.c"
+    assert "Bienvenue" in msg["Subject"]
+    assert "Awa <b>" in msg.get_body(("plain",)).get_content()
+    assert "Awa &lt;b&gt;" in msg.get_body(("html",)).get_content()  # prénom échappé
+
+
+def test_welcome_email_never_raises(monkeypatch, smtp_cls, caplog):
+    configure(monkeypatch)
+    smtp_cls.side_effect = OSError("connexion refusée")
+    with caplog.at_level(logging.ERROR):
+        send_welcome_email("a@b.c", "Awa")  # ne doit pas lever
+    assert "a@b.c" in caplog.text
