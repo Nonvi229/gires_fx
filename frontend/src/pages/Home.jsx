@@ -134,7 +134,6 @@ export default function Home() {
           ) : (
             <p className="peek__hint">Pas encore assez de trades pour établir un classement.</p>
           )}
-          <Link className="peek__more" to="/algorithms">Voir le classement </Link>
         </section>
 
         <section className="card peek rise" style={{ '--i': 6 }} aria-label="Bilan global">

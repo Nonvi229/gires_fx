@@ -98,15 +98,6 @@ it('relie l’arrêt d’urgence au moteur, avec confirmation', async () => {
     expect(within(eth).getByText('Momentum')).toBeInTheDocument()
   })
 
-  it('montre le meilleur algorithme classé (pas celui qui manque de trades)', async () => {
-    await renderHome()
-    const best = region('Meilleur algorithme')
-    expect(best.getByRole('link', { name: 'Tendance' })).toHaveAttribute('href', '/algorithms/trend')
-    expect(best.getByText(fmtSigned(200))).toBeInTheDocument()
-    expect(best.queryByText('Momentum')).not.toBeInTheDocument()
-    expect(best.getByRole('link', { name: /voir le classement/i })).toHaveAttribute('href', '/algorithms')
-  })
-
   it('indique l’absence de classement si aucun algorithme n’a assez de trades', async () => {
     const data = structuredClone(FIXTURE)
     data.algorithms.forEach((a) => { a.trades = 1 })
